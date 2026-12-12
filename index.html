@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Lingua — Language Translation Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Lingua home"><span class="brand-mark">L</span><span>lingua<span class="brand-dot">.</span></span></a>
+    <div class="topbar-note"><span class="status-dot"></span> Translation made simple</div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span class="sparkle">✦</span> YOUR PERSONAL TRANSLATOR</div>
+      <h1>Words travel.<br><span>Meaning stays.</span></h1>
+      <p>Translate a thought, a note, or a whole paragraph into another language.</p>
+    </section>
+
+    <section class="translator" aria-label="Translation tool">
+      <div class="language-bar">
+        <label class="language-select"><span class="field-label">FROM</span><select id="sourceLanguage" aria-label="Source language"></select></label>
+        <button class="swap-button" id="swapButton" type="button" aria-label="Swap languages" title="Swap languages">⇄</button>
+        <label class="language-select"><span class="field-label">TO</span><select id="targetLanguage" aria-label="Target language"></select></label>
+      </div>
+      <div class="text-panels">
+        <div class="text-panel input-panel">
+          <textarea id="sourceText" maxlength="5000" placeholder="Type or paste your text here…" aria-label="Text to translate"></textarea>
+          <div class="panel-footer"><span id="charCount">0 / 5,000</span><button class="text-action" id="clearButton" type="button">Clear</button></div>
+        </div>
+        <div class="text-panel output-panel">
+          <div id="translatedText" class="translated-text" aria-live="polite">Your translation will appear here.</div>
+          <div class="panel-footer"><span id="detectedLabel"> </span><button class="text-action copy-action" id="copyButton" type="button" disabled><span aria-hidden="true">▢</span> Copy</button></div>
+        </div>
+      </div>
+      <div class="action-row"><span class="service-note"><span class="secure-icon">✦</span> Powered by Google Translate</span><button id="translateButton" class="translate-button" type="button"><span>Translate</span><span aria-hidden="true">→</span></button></div>
+      <div id="errorMessage" class="error-message" role="alert" hidden></div>
+    </section>
+    <p class="privacy-note">Your text is sent securely to the translation service to provide a result.</p>
+  </main>
+  <footer class="site-footer"><span>LINGUA LANGUAGE TOOLS</span><span>Made for curious minds <span class="heart">♥</span></span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/script.js"></script>
+</body>
+</html>
+
